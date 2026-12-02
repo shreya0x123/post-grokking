@@ -1,0 +1,22 @@
+{
+ "seed": 7,
+ "wd": 1.0,
+ "events": [
+  {
+   "onset": 2603,
+   "min_acc": 0.16061940789222717,
+   "recovered_step": 2616
+  },
+  {
+   "onset": 4728,
+   "min_acc": 0.05146500840783119,
+   "recovered_step": 4857
+  },
+  {
+   "onset": 5359,
+   "min_acc": 0.20176105201244354,
+   "recovered_step": 5477
+  }
+ ],
+ "n_events": 3
+}

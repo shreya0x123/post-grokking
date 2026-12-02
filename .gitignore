@@ -1,0 +1,22 @@
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.venv/
+venv/
+
+# Generated analysis outputs
+figures/
+
+# Optional large model weights / archives
+checkpoint_weights/
+*.pt
+*.pth
+*.ckpt
+*.zip
+
+# Outputs generated when the notebook is run
+reproduction_outputs/
+
+# Generated loss-audit outputs
+loss_monitoring_audit_outputs/

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this reproduction package, please cite the associated research paper and acknowledge the software."
+title: "Reproduction materials for Detecting Transient Post-Grokking Accuracy Collapse in a Two-Layer Transformer"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Kamath
+    given-names: Shreya
+    affiliation: "Department of Computer Science, CHRIST (Deemed to be University), Bengaluru, India"
+  - family-names: Hiremath
+    given-names: Manjunatha
+    affiliation: "Department of Computer Science, CHRIST (Deemed to be University), Bengaluru, India"
+  - family-names: Vinod
+    given-names: Smitha
+    affiliation: "Department of Computer Science, CHRIST (Deemed to be University), Bengaluru, India"
