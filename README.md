@@ -31,12 +31,21 @@ python -m unittest discover -s tests -v
 
 ### Google Colab
 
-1. Upload this repository to GitHub.
-2. Open the notebook from GitHub in Colab.
-3. Clone or upload the repository into the Colab runtime.
-4. Change the working directory to the repository root.
-5. Install `requirements.txt` if needed, then run the notebook from top to bottom.
+1. Open `Training_Dynamics_and_Reliability_Analysis.ipynb` in Google Colab.
+2. Clone the repository into the Colab runtime:
 
+   ```python
+   !git clone https://github.com/shreya0x123/post-grokking.git
+   %cd post-grokking
+   ```
+
+3. Install the dependencies:
+
+   ```python
+   !pip install -r requirements.txt
+   ```
+
+4. Run the notebook cells in order, ensuring the working directory is the repository root.
 ## Source notebooks and additional experiments
 
 Two original development notebooks are preserved under `archive/development_notebooks/` for provenance. They are not the canonical reproduction workflow: they contain exploratory experiments, intermediate code, repeated/debugging cells and some settings that differ from the manuscript. The shorter notebook includes gradient-norm, skip-on-spike and clipping experiments; these are preserved as exploratory records and are not silently mixed into the paper's reported results. The longer notebook is a chronological research-development record and is not intended to run top-to-bottom. See `SOURCE_NOTEBOOK_AUDIT.md` for the integration decision and evidence labels.
@@ -51,7 +60,7 @@ For the manuscript's reported analyses, start with `Training_Dynamics_and_Reliab
 - `replay_tables.py` — phase-aware replay with one-alert-to-earliest-episode matching for Tables 3–4, and checkpoint exposure for Table 5 using **all** `s` phase offsets (not a 50-offset cap).
 - `loss_monitoring_audit.py` — explicit audit of the paper's 50-step pre-onset training-loss comparison against quiet windows. It reports the stated arithmetic-mean baseline and a median-baseline sensitivity; see the scope notes below.
 - `unified_collapse.py` — canonical 97-output-class Transformer, data generation, training and event detection.
-- `analysis.py` — optional parameter-transplant, output-layer retraining and Fourier analysis from model checkpoints.
+- `analysis.py` — optional parameter-transplant, output-layer retraining and Fourier analysis. These analyses require selected `.pt` model checkpoint files, which are not included in this repository. Archived diagnostic results are provided separately in `mech_all_events.csv`.
 - `ckpt_wd1.0_seed0/` … `ckpt_wd1.0_seed8/` — per-step `log.npy` trajectories and `summary.json` event summaries for the nine primary runs.
 - `mech_all_events.csv` — saved event-level intervention and Fourier diagnostics for 14 abrupt events.
 - `fresh_probe_per_event_original_run.csv` — saved fresh-probe values from the original run; initialization was not fixed per event.
@@ -63,7 +72,7 @@ For the manuscript's reported analyses, start with `Training_Dynamics_and_Reliab
 
 The primary replay analyses are recomputed from nine WD=1.0 per-step trajectories. These logs contain step, training accuracy, held-out test accuracy and training loss. The notebook independently recalculates abrupt events and threshold-based episodes, then calls `replay_tables.py` to reproduce the phase-aware evaluation replay, detector comparison and checkpoint-exposure simulation. For Table 5, every phase offset `0, ..., s−1` is evaluated, giving `9s` run–offset schedules for the nine trajectories.
 
-Intervention and Fourier summaries are loaded from `mech_all_events.csv` by default. They are not presented as a fresh model-weight rerun unless the optional selected checkpoint files are available and `RUN_CHECKPOINT_ANALYSIS` is enabled. The current manuscript Section 3.4 agrees with `analysis.py` on existing-output-layer retraining: 2,000 steps with AdamW, learning rate `1e-2`, weight decay `0`, betas `(0.9, 0.999)`, and epsilon `1e-8`. The archived `mech_all_events.csv` gives a mean of 95.76% over 14 events. The `.pt` checkpoints needed to recompute those event-level interventions are not included in this ZIP. The fresh linear-probe records are original-run outputs whose initialization was not fixed per event.
+The notebook's primary trajectory-based analyses, including event detection, evaluation replay, detector comparison and checkpoint-exposure simulation, can be run using the nine archived WD=1.0 trajectories included in this repository. The intervention and Fourier summaries are loaded from `mech_all_events.csv` and do not require model checkpoints. Optional checkpoint-level analyses require the selected `.pt` model checkpoint files, which are not included in this repository. Consequently, those analyses cannot be freshly recomputed from this package alone.
 
 The repository contains only the nine primary WD=1.0 trajectories. It does not contain the raw logs for the complete weight-decay sweep (0.01, 0.1, 0.5 and 0.75); therefore it cannot independently regenerate the paper's full weight-decay comparison table.
 
