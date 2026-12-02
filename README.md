@@ -1,14 +1,22 @@
-# Reproduction materials: 
+# Reproduction materials
 
 This repository accompanies the paper **Evaluation and Checkpoint Scheduling for Brief Accuracy Collapse in Small Transformer Training**.
 
-The notebook is written for researchers who have not seen the original experimental workspace. It explains the research question, task, model configuration, event definitions, replay methodology, metrics, interpretation and limitations before presenting code. It also distinguishes calculations recomputed from raw trajectories from summaries loaded from archived diagnostic CSVs.
+The repository is a focused companion to the manuscript, not a complete archive of every training run, model checkpoint, or auxiliary experiment. It separates results recomputed from the nine primary WD=1.0 trajectories from results retained as notebook outputs or archived CSV summaries.
 
 ## Start here
 
-This is a focused reproduction package for the analyses supported by the nine archived WD=1.0 trajectories. It is suitable for publishing as a companion repository with the limitations below made visible; it is not a complete archive of every experiment or model checkpoint in the paper.
+For the primary trajectory-based analyses, use the nine archived WD=1.0 run logs and the scripts below. The notebook `Training_Dynamics_and_Reliability_Analysis.ipynb` is an annotated research walkthrough; it also contains selected training and intervention code that may require auxiliary modules, training inputs, or saved run files not included in this repository. It should not be interpreted as a promise that every cell can be executed from a clean checkout without those additional inputs.
 
-Open `Training_Dynamics_and_Reliability_Analysis.ipynb` and run it from top to bottom from the repository root. The primary trajectory-based analyses run using the archived WD=1.0 trajectories included in this repository. Optional checkpoint-level analyses require additional `.pt` files that are not included; these sections are clearly identified in the notebook. The notebook includes a section map and expected outputs.
+From the repository root, the principal trajectory analyses can be regenerated with:
+
+```bash
+python replay_tables.py
+python loss_monitoring_audit.py
+python -m unittest discover -s tests -v
+```
+
+The replay script regenerates the offline evaluation replay, the legacy detector comparison, and the periodic checkpoint-exposure summary from the nine archived trajectories. The loss audit regenerates the training-loss comparison. See `MANUSCRIPT_TABLE_MAP.md` for exactly which current-manuscript results these files do and do not represent.
 
 ### Local Jupyter
 
@@ -19,11 +27,11 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-Open the notebook and run all cells in order.
+Open `Training_Dynamics_and_Reliability_Analysis.ipynb`. Cells that require external project modules, training runs, or checkpoint files are identified in the notebook; those inputs are not all part of this focused release.
 
 ### Regression tests
 
-From the repository root, run the Table 5 phase-offset regression tests:
+From the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -45,36 +53,48 @@ python -m unittest discover -s tests -v
    !pip install -r requirements.txt
    ```
 
-4. Run the notebook cells in order, ensuring the working directory is the repository root.
+4. Run the script-based primary analyses from the repository root. Run notebook cells requiring additional inputs only after supplying those inputs.
+
 ## Source notebooks and additional experiments
 
-Two original development notebooks are preserved under `archive/development_notebooks/` for provenance. They are not the canonical reproduction workflow: they contain exploratory experiments, intermediate code, repeated/debugging cells and some settings that differ from the manuscript. The shorter notebook includes gradient-norm, skip-on-spike and clipping experiments; these are preserved as exploratory records and are not silently mixed into the paper's reported results. The longer notebook is a chronological research-development record and is not intended to run top-to-bottom. See `SOURCE_NOTEBOOK_AUDIT.md` for the integration decision and evidence labels.
+The original Kaggle and Google Colab development notebooks are preserved under `archive/development_notebooks/` for provenance. They are not the canonical, clean reproduction workflow: they contain exploratory experiments, intermediate code, repeated/debugging cells, environment-specific paths, and settings that differ from the final manuscript.
 
-For the manuscript's reported analyses, start with `Training_Dynamics_and_Reliability_Analysis.ipynb`.
+The archived notebooks retain code and selected saved outputs for the five-seed gradient-norm trigger-and-verify experiment, skip-on-spike and gradient-clipping experiments, and parts of the task/initialization robustness work. The raw per-step logs and model checkpoints for these auxiliary runs are not included as a complete dataset. Re-running their code requires executing the relevant development-notebook cells and may require environment-specific setup. Their saved notebook outputs should be treated as archived experimental records, not as results regenerated by the nine primary WD=1.0 trajectories.
+
+For the manuscript's primary trajectory analyses, use `replay_tables.py`, `loss_monitoring_audit.py`, and the nine `ckpt_wd1.0_seed*/` directories. See `SOURCE_NOTEBOOK_AUDIT.md` and `REPRODUCIBILITY_SCOPE.md` for the evidence boundaries.
 
 ## What is included
 
-- `Training_Dynamics_and_Reliability_Analysis.ipynb` — reader-friendly reproduction notebook with context and interpretation.
-- `archive/development_notebooks/` — unchanged source notebooks retained for provenance; not canonical reproduction notebooks.
-- `SOURCE_NOTEBOOK_AUDIT.md` — explains which source material belongs to the paper workflow and which remains exploratory.
-- `replay_tables.py` — phase-aware replay with one-alert-to-earliest-episode matching for Tables 3–4, and checkpoint exposure for Table 5 using **all** `s` phase offsets (not a 50-offset cap).
-- `loss_monitoring_audit.py` — explicit audit of the paper's 50-step pre-onset training-loss comparison against quiet windows. It reports the stated arithmetic-mean baseline and a median-baseline sensitivity; see the scope notes below.
-- `unified_collapse.py` — canonical 97-output-class Transformer, data generation, training and event detection.
-- `analysis.py` — optional parameter-transplant, output-layer retraining and Fourier analysis. These analyses require selected `.pt` model checkpoint files, which are not included in this repository. Archived diagnostic results are provided separately in `mech_all_events.csv`.
+- `Training_Dynamics_and_Reliability_Analysis.ipynb` — annotated research walkthrough with selected training, monitoring, and intervention code.
+- `archive/development_notebooks/` — original development notebooks, retained with selected outputs for provenance; not canonical end-to-end reproduction notebooks.
+- `SOURCE_NOTEBOOK_AUDIT.md` — documents the role and limitations of the original notebooks.
+- `MANUSCRIPT_TABLE_MAP.md` — maps repository outputs to the final manuscript tables and identifies results that are not regenerated by this release.
+- `replay_tables.py` — recomputes phase-aware evaluation replay, the legacy detector comparison, and periodic checkpoint exposure from the nine primary trajectories.
+- `loss_monitoring_audit.py` — audits the 50-step pre-onset training-loss comparison against quiet windows, including the arithmetic-mean baseline and median-baseline sensitivity.
+- `unified_collapse.py` — training, data-generation, and event-detection code for the primary modular-addition configuration.
 - `ckpt_wd1.0_seed0/` … `ckpt_wd1.0_seed8/` — per-step `log.npy` trajectories and `summary.json` event summaries for the nine primary runs.
-- `mech_all_events.csv` — saved event-level intervention and Fourier diagnostics for 14 abrupt events.
-- `fresh_probe_per_event_original_run.csv` — saved fresh-probe values from the original run; initialization was not fixed per event.
-- `checkpoint_manifest.csv` — selected PRE/FAIL/QUIET/POST checkpoint locations used for checkpoint-level analysis.
-- `table3_replay.csv`, `table4_detector.csv`, `table5_checkpoint.csv` — archived reference outputs; the replay script regenerates them from the nine trajectories. Table 5 evaluates every phase offset; at `s=100` it contains 900 run–offset pairs and reports 25.7% with at least one degraded save (mean within-pair degraded-save share 0.69%).
-- `Kamath_Brief_Accuracy_Collapse_Transformers.pdf` — the latest 12-page manuscript version associated with this package.
+- `mech_all_events.csv` — archived event-level intervention and Fourier diagnostics for 14 abrupt events; not freshly recomputed from model weights in this release.
+- `fresh_probe_per_event_original_run.csv` — archived fresh-probe values from the original run; initialization was not fixed per event.
+- `checkpoint_manifest.csv` — selected PRE/FAIL/QUIET/POST checkpoint locations. The referenced `.pt` checkpoint files are not included.
+- `table3_replay.csv` — offline evaluation-replay output; corresponds to **Manuscript Table 1**.
+- `table4_detector.csv` — legacy detector-comparison output; it does **not** correspond to the gradient-norm trigger-and-verify results in current **Manuscript Table 2**.
+- `table5_checkpoint.csv` — periodic checkpoint-exposure output; it covers only part of **Manuscript Table 3**, not the best-of-three or validation-gated analyses.
+- `Kamath_Brief_Accuracy_Collapse_Transformers.pdf` — manuscript PDF associated with this release. It should be kept identical to the version submitted to the conference.
 
 ## Scientific scope and evidence levels
 
-The primary replay analyses are recomputed from nine WD=1.0 per-step trajectories. These logs contain step, training accuracy, held-out test accuracy and training loss. The notebook independently recalculates abrupt events and threshold-based episodes, then calls `replay_tables.py` to reproduce the phase-aware evaluation replay, detector comparison and checkpoint-exposure simulation. For Table 5, every phase offset `0, ..., s−1` is evaluated, giving `9s` run–offset schedules for the nine trajectories.
+The primary replay analyses are recomputed from nine WD=1.0 per-step trajectories. The logs contain step, training accuracy, held-out test accuracy, and training loss. The replay script recalculates the offline evaluation replay and periodic checkpoint-exposure summary. At a 100-step save interval, the periodic exposure calculation evaluates 900 run–offset schedules and finds that 25.7% contain at least one degraded checkpoint; the mean within-schedule degraded-checkpoint share is approximately 0.69%.
 
-The notebook's primary trajectory-based analyses, including event detection, evaluation replay, detector comparison and checkpoint-exposure simulation, can be run using the nine archived WD=1.0 trajectories included in this repository. The intervention and Fourier summaries are loaded from `mech_all_events.csv` and do not require model checkpoints. Optional checkpoint-level analyses require the selected `.pt` model checkpoint files, which are not included in this repository. Consequently, those analyses cannot be freshly recomputed from this package alone.
+The final manuscript contains additional results beyond those regenerated by the primary trajectory scripts:
 
-The repository contains only the nine primary WD=1.0 trajectories. It does not contain the raw logs for the complete weight-decay sweep (0.01, 0.1, 0.5 and 0.75); therefore it cannot independently regenerate the paper's full weight-decay comparison table.
+- **Manuscript Table 2 (gradient-norm trigger-and-verify):** code and selected outputs are retained in the archived gradient-monitoring development notebook, including the five-seed calibration/held-out analysis. The five-seed raw training histories are not included as separate trajectory files, so this result is documented in the development notebook rather than regenerated from the nine primary logs.
+- **Manuscript Table 3 (checkpoint policies):** `table5_checkpoint.csv` regenerates periodic schedule exposure and degraded-save share only. The best-of-three selection and validation-gated saving results reported in the manuscript are not regenerated by the current replay script or supplied as a separate raw-output dataset in this release. They must therefore be treated as manuscript-reported analyses, not as independently reproduced outputs of this repository.
+- **Manuscript Table 4 (robustness):** the archived development notebooks preserve portions of the independent-initialization and task-variation work, including multiplication, subtraction, and addition modulo 113. The complete per-step logs for these reruns are not included, so the full table cannot be independently regenerated from this release.
+- **Manuscript Table 5 (stabilizer/clipping ablation):** the archived gradient-monitoring notebook retains code and selected outputs for clipping and related interventions. The complete raw per-step logs for every condition are not included as a standalone dataset, so this table is not independently regenerated by the primary replay scripts.
+
+The intervention and Fourier summaries are loaded from `mech_all_events.csv`. They are archived outputs, not fresh model-weight reruns. The `.pt` checkpoints required to recompute those event-level interventions are not included. The fresh linear-probe records are original-run outputs whose initialization was not fixed per event.
+
+The repository contains only the nine primary WD=1.0 trajectories. It does not contain the raw logs for the complete weight-decay sweep (0.01, 0.1, 0.5, and 0.75); therefore, that comparison cannot be independently regenerated from this release.
 
 ## Optional full training rerun
 
@@ -88,16 +108,15 @@ Repeat for seeds 0–8, using a distinct `--out` directory for each seed. The ex
 
 ## Interpretation and limitations
 
-- The main experiment is one synthetic task (modular addition modulo 97) and one two-layer Transformer configuration.
-- The replay is retrospective and in-sample: the same held-out trajectories define episodes and provide the monitored accuracy. It is not a live deployed monitor and does not use an independent validation stream.
-- Phase offsets are repeated simulations on the same nine trajectories, not independent runs.
-- Checkpoint exposure is measured for unconditional periodic saving. The notebook does not test validation-gated saving, best-checkpoint selection or infrastructure recovery.
-- In Table 5, the run–offset exposure and saved-checkpoint fraction are different quantities. The implementation reports the mean of within-pair collapsed-checkpoint fractions for the latter.
-- The full weight-decay sweep is not independently reproducible from this focused bundle.
+- The main experiment uses one synthetic task (modular addition modulo 97) and one two-layer Transformer configuration.
+- The primary replay is retrospective and in-sample: the same held-out trajectories define episodes and provide the monitored accuracy. It is not a live deployed monitor and does not use an independent validation stream.
+- Phase offsets are repeated simulations on the same nine trajectories, not independent training runs.
+- `table5_checkpoint.csv` measures unconditional periodic saving. It does not by itself reproduce best-of-three selection or validation-gated saving; see `MANUSCRIPT_TABLE_MAP.md`.
+- The complete weight-decay sweep is not independently reproducible from this focused bundle.
 - The loss-monitoring audit implements the written arithmetic-mean quiet-window baseline and reproduces the manuscript's reported median pre-onset/quiet ratio of 0.468 (range 0.274–1.557) to rounding. A separate median-baseline sensitivity gives 0.618 (range 0.385–2.189); this is not the paper's primary statistic.
 - The CSV diagnostics are archived outputs, not a substitute for the selected model checkpoints.
 - Intervention transplants are diagnostic and correlational; they do not establish a complete causal mechanism.
 - The Fourier comparison measures similarity of the specified power spectra, not equivalence or difference of the underlying computation.
 - The fresh linear-probe outputs are archived from the original run; the per-event initialization was not explicitly fixed.
 
-Please consult the manuscript for the full methods, references and limitations. `REPRODUCIBILITY_SCOPE.md` records the checks performed and the remaining boundaries of this bundle. The repository has no license yet; add a license only after all authors agree on the permitted reuse terms. `CITATION.cff` provides basic software citation metadata.
+Please consult the manuscript for the full methods, references, and limitations. `REPRODUCIBILITY_SCOPE.md` records the checks performed and the remaining boundaries of this release. No license is currently provided; reuse permissions have not been granted by a repository license. Add one only after all authors agree on the permitted terms. `CITATION.cff` provides basic software citation metadata.
