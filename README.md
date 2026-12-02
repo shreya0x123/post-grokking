@@ -1,6 +1,6 @@
-# Reproduction materials: transient post-grokking accuracy collapse
+# Reproduction materials: 
 
-This repository accompanies the paper **Detecting Transient Post-Grokking Accuracy Collapse in a Two-Layer Transformer: An Empirical Reliability Study**.
+This repository accompanies the paper **Evaluation and Checkpoint Scheduling for Brief Accuracy Collapse in Small Transformer Training**.
 
 The notebook is written for researchers who have not seen the original experimental workspace. It explains the research question, task, model configuration, event definitions, replay methodology, metrics, interpretation and limitations before presenting code. It also distinguishes calculations recomputed from raw trajectories from summaries loaded from archived diagnostic CSVs.
 
@@ -8,7 +8,7 @@ The notebook is written for researchers who have not seen the original experimen
 
 This is a focused reproduction package for the analyses supported by the nine archived WD=1.0 trajectories. It is suitable for publishing as a companion repository with the limitations below made visible; it is not a complete archive of every experiment or model checkpoint in the paper.
 
-Open `CML2027_Post_Grokking_Reproduction.ipynb` and run it from top to bottom from the repository root. The notebook includes a section map and expected outputs.
+Open `Training_Dynamics_and_Reliability_Analysis.ipynb` and run it from top to bottom from the repository root. The notebook includes a section map and expected outputs.
 
 ### Local Jupyter
 
@@ -41,11 +41,11 @@ python -m unittest discover -s tests -v
 
 Two original development notebooks are preserved under `archive/development_notebooks/` for provenance. They are not the canonical reproduction workflow: they contain exploratory experiments, intermediate code, repeated/debugging cells and some settings that differ from the manuscript. The shorter notebook includes gradient-norm, skip-on-spike and clipping experiments; these are preserved as exploratory records and are not silently mixed into the paper's reported results. The longer notebook is a chronological research-development record and is not intended to run top-to-bottom. See `SOURCE_NOTEBOOK_AUDIT.md` for the integration decision and evidence labels.
 
-For the manuscript's reported analyses, start with `CML2027_Post_Grokking_Reproduction.ipynb`.
+For the manuscript's reported analyses, start with `Training_Dynamics_and_Reliability_Analysis.ipynb`.
 
 ## What is included
 
-- `CML2027_Post_Grokking_Reproduction.ipynb` — reader-friendly reproduction notebook with context and interpretation.
+- `Training_Dynamics_and_Reliability_Analysis.ipynb` — reader-friendly reproduction notebook with context and interpretation.
 - `archive/development_notebooks/` — unchanged source notebooks retained for provenance; not canonical reproduction notebooks.
 - `SOURCE_NOTEBOOK_AUDIT.md` — explains which source material belongs to the paper workflow and which remains exploratory.
 - `replay_tables.py` — phase-aware replay with one-alert-to-earliest-episode matching for Tables 3–4, and checkpoint exposure for Table 5 using **all** `s` phase offsets (not a 50-offset cap).
