@@ -1,6 +1,6 @@
 # Reproducibility scope and release checks
 
-Audit date: 11 November 2026
+Audit date: December 2 2026
 
 ## Checks completed for this bundle
 
@@ -14,8 +14,8 @@ Audit date: 11 November 2026
 
 ## What this bundle does not independently reproduce
 
-1. **Full weight-decay sweep:** raw per-step logs for WD 0.01, 0.1, 0.5 and 0.75 are not included. The full Table 2 comparison cannot be independently regenerated from this ZIP.
-2. **Checkpoint-level interventions and Fourier analysis:** the ZIP contains archived event-level CSVs and a checkpoint manifest, but no selected `.pt` model weights. The 95.8% existing-output-layer retraining result and other interventions are therefore archived outputs here, not freshly rerun from weights.
+1. **Full weight-decay sweep:** raw per-step logs for WD 0.01, 0.1, 0.5 and 0.75 are not included. The full Table 2 comparison cannot be independently regenerated.
+2. **Checkpoint-level interventions and Fourier analysis:** contains archived event-level CSVs and a checkpoint manifest, but no selected `.pt` model weights. The 95.8% existing-output-layer retraining result and other interventions are therefore archived outputs here, not freshly rerun from weights.
 3. **Fresh linear probe:** the 14 per-event values are archived original-run outputs; per-event initialization was not independently fixed.
 4. **Independent monitoring validation:** evaluation replay is retrospective and uses the same held-out trajectories to define episodes and evaluate detections. Phase offsets are repeated schedules over the same nine runs, not independent training runs.
 5. **Software/hardware identity:** full training reruns may vary across PyTorch versions and hardware. The repository does not promise bitwise-identical retraining.
