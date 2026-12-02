@@ -67,12 +67,6 @@ Intervention and Fourier summaries are loaded from `mech_all_events.csv` by defa
 
 The repository contains only the nine primary WD=1.0 trajectories. It does not contain the raw logs for the complete weight-decay sweep (0.01, 0.1, 0.5 and 0.75); therefore it cannot independently regenerate the paper's full weight-decay comparison table.
 
-## Optional checkpoint archive
-
-The supplied ZIP does **not** contain the `.pt` model weights. `checkpoint_manifest.csv` records the intended selected checkpoint paths, but `exists=True` is historical manifest metadata and does not mean those files are present in this bundle. No release-download URL is currently configured here. Before public release, either attach the selected-checkpoint archive to a GitHub Release and add its exact URL here, or remove the claim that checkpoint-level reruns are available.
-
-After the actual archive is published and extracted into the repository root, preserving paths such as `ckpt_wd1.0_seed0/step_3082.pt`, verify the checkpoint-manifest section in the notebook and set `RUN_CHECKPOINT_ANALYSIS = True`. This runs `python analysis.py mech`; output-layer retraining may be compute-intensive.
-
 ## Optional full training rerun
 
 To rerun one primary seed from the repository root:
@@ -92,7 +86,7 @@ Repeat for seeds 0–8, using a distinct `--out` directory for each seed. The ex
 - In Table 5, the run–offset exposure and saved-checkpoint fraction are different quantities. The implementation reports the mean of within-pair collapsed-checkpoint fractions for the latter.
 - The full weight-decay sweep is not independently reproducible from this focused bundle.
 - The loss-monitoring audit implements the written arithmetic-mean quiet-window baseline and reproduces the manuscript's reported median pre-onset/quiet ratio of 0.468 (range 0.274–1.557) to rounding. A separate median-baseline sensitivity gives 0.618 (range 0.385–2.189); this is not the paper's primary statistic.
-- No `.pt` weights are in this ZIP. The CSV diagnostics are archived outputs, not a substitute for the selected model checkpoints.
+- The CSV diagnostics are archived outputs, not a substitute for the selected model checkpoints.
 - Intervention transplants are diagnostic and correlational; they do not establish a complete causal mechanism.
 - The Fourier comparison measures similarity of the specified power spectra, not equivalence or difference of the underlying computation.
 - The fresh linear-probe outputs are archived from the original run; the per-event initialization was not explicitly fixed.
