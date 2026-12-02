@@ -4,7 +4,7 @@ Two original notebooks were reviewed and preserved under `archive/development_no
 
 ## Canonical paper reproduction
 
-Use `CML2027_Post_Grokking_Reproduction.ipynb` together with the repository scripts, nine WD=1.0 per-step trajectories, archived event-level diagnostic CSVs, and checkpoint manifest. The canonical notebook already documents the paper's main analysis chain: primary trajectories; event definitions; episode durations; phase-aware evaluation replay (Table 3); detector comparison (Table 4); periodic checkpoint exposure (Table 5); training-loss audit; parameter-restoration/Fourier summaries; fresh linear-probe summary; and the limitations on checkpoint and weight-decay reruns.
+Use `Training_Dynamics_and_Reliability_Analysis.ipynb` together with the repository scripts, nine WD=1.0 per-step trajectories, archived event-level diagnostic CSVs, and checkpoint manifest. The canonical notebook already documents the paper's main analysis chain: primary trajectories; event definitions; episode durations; phase-aware evaluation replay (Table 3); detector comparison (Table 4); periodic checkpoint exposure (Table 5); training-loss audit; parameter-restoration/Fourier summaries; fresh linear-probe summary; and the limitations on checkpoint and weight-decay reruns.
 
 ## Additional material found in the source notebooks
 
