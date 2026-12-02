@@ -57,7 +57,7 @@ For the manuscript's reported analyses, start with `Training_Dynamics_and_Reliab
 - `fresh_probe_per_event_original_run.csv` — saved fresh-probe values from the original run; initialization was not fixed per event.
 - `checkpoint_manifest.csv` — selected PRE/FAIL/QUIET/POST checkpoint locations used for checkpoint-level analysis.
 - `table3_replay.csv`, `table4_detector.csv`, `table5_checkpoint.csv` — archived reference outputs; the replay script regenerates them from the nine trajectories. Table 5 evaluates every phase offset; at `s=100` it contains 900 run–offset pairs and reports 25.7% with at least one degraded save (mean within-pair degraded-save share 0.69%).
-- `manuscript.pdf` — the latest 11-page manuscript version associated with this package.
+- `Kamath_Brief_Accuracy_Collapse_Transformers.pdf` — the latest 12-page manuscript version associated with this package.
 
 ## Scientific scope and evidence levels
 
