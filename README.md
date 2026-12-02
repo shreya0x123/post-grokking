@@ -8,7 +8,7 @@ The notebook is written for researchers who have not seen the original experimen
 
 This is a focused reproduction package for the analyses supported by the nine archived WD=1.0 trajectories. It is suitable for publishing as a companion repository with the limitations below made visible; it is not a complete archive of every experiment or model checkpoint in the paper.
 
-Open `Training_Dynamics_and_Reliability_Analysis.ipynb` and run it from top to bottom from the repository root. The notebook includes a section map and expected outputs.
+Open `Training_Dynamics_and_Reliability_Analysis.ipynb` and run it from top to bottom from the repository root. The primary trajectory-based analyses run using the archived WD=1.0 trajectories included in this repository. Optional checkpoint-level analyses require additional `.pt` files that are not included; these sections are clearly identified in the notebook. The notebook includes a section map and expected outputs.
 
 ### Local Jupyter
 
